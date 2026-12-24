@@ -1,0 +1,4 @@
+[
+{"timestamp": "2026-12-10T11:30:20.140+01:00", "source": "192.168.56.105", "target": "192.168.56.10", "rule": "Scan UDP", "severity": "medium", "method": "signature"},
+{"timestamp": "2026-12-10T11:30:20.000+01:00", "source": "192.168.56.105", "target": "192.168.56.10", "rule": "Connexion anormale", "severity": "medium", "method": "ml"}
+]

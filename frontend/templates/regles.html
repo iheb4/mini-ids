@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Règles</h1>
+<p>Les {{ rules|length }} règles du fichier <code>rules.yaml</code>. Une règle donne une alerte quand son seuil est atteint.</p>
+
+<div class="card">
+  <table>
+    <tr><th>Règle</th><th>Protocole</th><th>Ce qu'elle compte</th><th>Seuil</th><th>Gravité</th></tr>
+    {% for rule in rules %}
+    <tr>
+      <td class="text"><b>{{ rule.name }}</b><br>{{ rule.description }}</td>
+      <td>{{ rule.protocol }}</td>
+      <td>{{ {"scan": "ports visés", "sweep": "machines visées", "flood": "paquets reçus"}[rule.type] }}</td>
+      <td>{{ rule.threshold }} en {{ rule.window_s }} s</td>
+      <td><span class="severity {{ rule.severity }}">{{ rule.severity }}</span></td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

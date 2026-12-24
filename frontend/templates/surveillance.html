@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{# Pendant une analyse, la page se recharge toute seule toutes les 2 secondes #}
+{% block refresh %}{% if session.running %}<meta http-equiv="refresh" content="2">{% endif %}{% endblock %}
+
+{% block content %}
+<h1>Surveillance</h1>
+
+<!-- Quel trafic analyser ? -->
+{% if session.running %}
+<form class="card" action="/arreter" method="post">
+  <p>Analyse en cours : <b>{{ session.source }}</b></p>
+  <button class="stop">Arrêter</button>
+</form>
+{% else %}
+<div class="columns">
+  <form class="card" action="/analyser" method="post">
+    <label for="capture">Analyser un fichier</label>
+    <select id="capture" name="capture">
+      {% for name in captures %}
+      <option {% if name == "scenario_mixte.pcap" %}selected{% endif %}>{{ name }}</option>
+      {% endfor %}
+    </select>
+    <button>Analyser</button>
+  </form>
+  <form class="card" action="/ecouter" method="post">
+    <label for="carte">Écouter une carte réseau</label>
+    <select id="carte" name="carte">
+      {% for name, address in cards.items() %}
+      <option value="{{ name }}">{{ name }} ({{ address }})</option>
+      {% endfor %}
+    </select>
+    <button>Écouter</button>
+  </form>
+</div>
+{% endif %}
+
+{% if session.error %}
+<p class="card error">{{ session.error }}</p>
+{% elif session.ids %}
+{% set summary = session.ids.summary() %}
+<h2>{{ session.source }}</h2>
+<div class="columns">
+  <p class="card"><b class="number">{{ summary["paquets"] }}</b> paquets analysés</p>
+  <p class="card signature"><b class="number">{{ summary["signatures"] }}</b> alertes des signatures</p>
+  <p class="card ml"><b class="number">{{ summary["random forest"] }}</b> alertes du Random Forest</p>
+</div>
+
+<div class="card">
+  <table>
+    <tr><th>Heure</th><th>Gravité</th><th>Méthode</th><th>Règle</th><th>Source</th><th>Cible</th></tr>
+    {% for alert in session.ids.alert_manager.alerts|reverse %}
+    <tr>
+      <td>{{ alert.timestamp[11:19] }}</td>
+      <td><span class="severity {{ alert.severity }}">{{ alert.severity }}</span></td>
+      <td>{{ "Signature" if alert.method == "signature" else "Random Forest" }}</td>
+      <td><b>{{ alert.rule }}</b></td>
+      <td>{{ alert.source }}</td>
+      <td>{{ alert.target }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6">Aucune alerte.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+{% endblock %}

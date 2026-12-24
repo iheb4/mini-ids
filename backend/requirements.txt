@@ -1,0 +1,11 @@
+# Installation : python -m pip install -r requirements.txt     (Python 3.11 ou plus)
+scapy>=2.5,<3            # capture et décodage des paquets
+PyYAML>=6.0              # règles
+pandas>=2.1              # données
+scikit-learn==1.9.1      # Random Forest (même version que le modèle enregistré)
+joblib>=1.4              # lecture du modèle
+flask>=3.0               # pages web
+matplotlib>=3.8          # graphiques du notebook
+notebook>=7
+pytest>=8                # tests
+flake8>=7                # PEP 8

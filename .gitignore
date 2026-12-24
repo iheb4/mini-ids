@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Captures et alertes d'un vrai réseau : données personnelles
+backend/captures/capture_*.pcap
+backend/logs/alerts.json*

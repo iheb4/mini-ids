@@ -1,0 +1,80 @@
+{
+  "methods": {
+    "Signatures": {
+      "detected": 8,
+      "attacks": 10,
+      "false_alerts": 0,
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1": 0.889
+    },
+    "Random Forest": {
+      "detected": 9,
+      "attacks": 10,
+      "false_alerts": 0,
+      "precision": 1.0,
+      "recall": 0.9,
+      "f1": 0.947
+    },
+    "Les deux": {
+      "detected": 10,
+      "attacks": 10,
+      "false_alerts": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "attacks": [
+    {
+      "name": "Scan SYN (nmap -sS)",
+      "signatures": true,
+      "ml": true
+    },
+    {
+      "name": "Scan XMAS (nmap -sX)",
+      "signatures": true,
+      "ml": true
+    },
+    {
+      "name": "Scan NULL (nmap -sN)",
+      "signatures": true,
+      "ml": true
+    },
+    {
+      "name": "Scan FIN (nmap -sF)",
+      "signatures": true,
+      "ml": true
+    },
+    {
+      "name": "Scan UDP (nmap -sU)",
+      "signatures": true,
+      "ml": true
+    },
+    {
+      "name": "Ping sweep (nmap -sn)",
+      "signatures": true,
+      "ml": true
+    },
+    {
+      "name": "Flood ICMP (hping3 -1)",
+      "signatures": true,
+      "ml": false
+    },
+    {
+      "name": "Flood SYN (hping3 -S)",
+      "signatures": true,
+      "ml": true
+    },
+    {
+      "name": "Scan SYN lent (nmap -T1)",
+      "signatures": false,
+      "ml": true
+    },
+    {
+      "name": "Scan ACK (nmap -sA)",
+      "signatures": false,
+      "ml": true
+    }
+  ]
+}

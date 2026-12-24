@@ -1,0 +1,94 @@
+# Règles de détection (inspirées de Snort).
+#
+# protocol    TCP, UDP ou ICMP (les demandes de ping)
+# type        ce que la règle compte pendant window_s secondes :
+#               scan  : les ports différents visés par une même source
+#               sweep : les machines différentes visées par une même source
+#               flood : les paquets reçus par une même cible
+# threshold   à partir de ce nombre, l'IDS donne une alerte
+# window_s    durée de la fenêtre de temps, en secondes
+# severity    low, medium, high ou critical
+#
+# Facultatif :
+# flags       drapeaux TCP du paquet : S = SYN, F = FIN, P = PSH, U = URG, "0" = aucun
+# max_port    ignorer les ports plus grands
+
+rules:
+
+  - id: 1
+    name: Scan SYN
+    description: Une source demande une connexion à 15 ports différents (nmap -sS).
+    protocol: TCP
+    type: scan
+    flags: S
+    threshold: 15
+    window_s: 10
+    severity: high
+
+  - id: 2
+    name: Scan XMAS
+    description: Paquets FIN+PSH+URG, une combinaison qui n'existe pas normalement (nmap -sX).
+    protocol: TCP
+    type: scan
+    flags: FPU
+    threshold: 3
+    window_s: 10
+    severity: high
+
+  - id: 3
+    name: Scan NULL
+    description: Paquets TCP sans aucun drapeau, ce qui n'existe pas normalement (nmap -sN).
+    protocol: TCP
+    type: scan
+    flags: "0"
+    threshold: 3
+    window_s: 10
+    severity: high
+
+  - id: 4
+    name: Scan FIN
+    description: Paquets FIN sans ACK ; une fermeture normale utilise FIN+ACK (nmap -sF).
+    protocol: TCP
+    type: scan
+    flags: F
+    threshold: 3
+    window_s: 10
+    severity: medium
+
+  - id: 5
+    name: Scan UDP
+    description: Une source essaie 15 ports UDP différents (nmap -sU).
+    protocol: UDP
+    type: scan
+    max_port: 1024          # au-dessus, ce sont les réponses d'un serveur à ses clients
+    threshold: 15
+    window_s: 10
+    severity: medium
+
+  - id: 6
+    name: Ping sweep
+    description: Une source envoie un ping à 10 machines pour trouver celles allumées (nmap -sn).
+    protocol: ICMP
+    type: sweep
+    threshold: 10
+    window_s: 10
+    severity: medium
+
+  - id: 7
+    name: Flood ICMP
+    description: Une machine reçoit 100 pings en 5 secondes ; un ping normal, c'est 1 par seconde.
+    protocol: ICMP
+    type: flood
+    threshold: 100
+    window_s: 5
+    severity: high
+
+  - id: 8
+    name: Flood SYN
+    description: Une machine reçoit 200 SYN en 5 secondes, trop de connexions à moitié ouvertes.
+    protocol: TCP
+    type: flood
+    flags: S
+    threshold: 200
+    window_s: 5
+    severity: critical

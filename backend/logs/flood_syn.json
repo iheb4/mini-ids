@@ -1,0 +1,4 @@
+[
+{"timestamp": "2026-12-10T13:00:20.132+01:00", "source": "192.168.56.108", "target": "192.168.56.10", "rule": "Flood SYN", "severity": "critical", "method": "signature"},
+{"timestamp": "2026-12-10T13:00:20.006+01:00", "source": "192.168.56.108", "target": "192.168.56.10", "rule": "Connexion anormale", "severity": "medium", "method": "ml"}
+]

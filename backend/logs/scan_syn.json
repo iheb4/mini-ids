@@ -1,0 +1,4 @@
+[
+{"timestamp": "2026-12-10T09:30:20.028+01:00", "source": "192.168.56.101", "target": "192.168.56.10", "rule": "Scan SYN", "severity": "high", "method": "signature"},
+{"timestamp": "2026-12-10T09:30:20.002+01:00", "source": "192.168.56.101", "target": "192.168.56.10", "rule": "Connexion anormale", "severity": "medium", "method": "ml"}
+]

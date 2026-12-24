@@ -1,0 +1,4 @@
+[
+{"timestamp": "2026-12-10T10:00:20.005+01:00", "source": "192.168.56.102", "target": "192.168.56.10", "rule": "Scan XMAS", "severity": "high", "method": "signature"},
+{"timestamp": "2026-12-10T10:00:20.008+01:00", "source": "192.168.56.102", "target": "192.168.56.10", "rule": "Connexion anormale", "severity": "medium", "method": "ml"}
+]

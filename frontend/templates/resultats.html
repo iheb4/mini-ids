@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Résultats</h1>
+<p>Chaque attaque du laboratoire a été rejouée dans l'IDS avec <code>python evaluate.py</code>.</p>
+
+<!-- Une carte par méthode -->
+<div class="columns">
+  {% for name, result in evaluation.methods.items() %}
+  <div class="card {{ ["signature", "ml", ""][loop.index0] }}">
+    <h2>{{ name }}</h2>
+    <p><b class="number">{{ result.detected }} / {{ result.attacks }}</b> attaques détectées</p>
+    <p>Fausses alertes : {{ result.false_alerts }}</p>
+    <p>Précision {{ "%.0f"|format(result.precision * 100) }} %, rappel {{ "%.0f"|format(result.recall * 100) }} %, F1 {{ "%.0f"|format(result.f1 * 100) }} %</p>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="card">
+  <table>
+    <tr><th>Attaque</th><th>Signatures</th><th>Random Forest</th></tr>
+    {% for attack in evaluation.attacks %}
+    <tr>
+      <td>{{ attack.name }}</td>
+      {% for seen in (attack.signatures, attack.ml) %}
+      <td class="{{ "seen" if seen else "missed" }}">{{ "✓ détectée" if seen else "✗ ratée" }}</td>
+      {% endfor %}
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+
+<h2>Le Random Forest seul, sur les données de test NSL-KDD</h2>
+<div class="columns">
+  {% for name, value in [("Précision", model.precision), ("Rappel", model.recall), ("F1", model.f1)] %}
+  <p class="card"><b class="number">{{ "%.0f"|format(value * 100) }} %</b> {{ name }}</p>
+  {% endfor %}
+</div>
+{% endblock %}
