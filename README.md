@@ -64,6 +64,7 @@ backend/
   data/, models/, results/     NSL-KDD, modèle enregistré, mesures
   tests/                  tests unitaires
 frontend/                 pages web
+docs/                     diagrammes de classes et de séquence
 ```
 
 ## Résultats
